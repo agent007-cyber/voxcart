@@ -680,6 +680,23 @@ btnSaveSettings.addEventListener('click', () => {
   generateSuggestions();
 });
 
+// Load API key from Vercel Serverless environment variable or local storage
+async function loadApiKey() {
+  try {
+    const res = await fetch('/api/key');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.apiKey) {
+        state.apiKey = data.apiKey;
+      }
+    }
+  } catch (err) {
+    console.warn("Could not fetch API key from serverless endpoint.", err);
+  }
+}
+
 // Initial setup
 renderShoppingList();
-generateSuggestions();
+loadApiKey().then(() => {
+  generateSuggestions();
+});
