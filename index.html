@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxCart - Voice Shopping Assistant</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Glassmorphic Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="brand-group">
+        <div class="brand-logo">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <div class="brand-title">
+          <h1>VoxCart</h1>
+          <span>Smart Assistant</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="langSelect" class="btn-action" style="width: auto; font-size: 0.8rem; padding: 0 0.5rem; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--glass-border);">
+          <option value="en-US" style="background:#0f172a">🇬🇧 EN</option>
+          <option value="es-ES" style="background:#0f172a">🇪🇸 ES</option>
+          <option value="fr-FR" style="background:#0f172a">🇫🇷 FR</option>
+          <option value="hi-IN" style="background:#0f172a">🇮🇳 HI</option>
+          <option value="ta-IN" style="background:#0f172a">🇮🇳 TA</option>
+        </select>
+        <button class="btn-action" id="btnSettings" title="API Settings">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body -->
+    <div class="app-body">
+      <!-- Voice Command Recognition Panel -->
+      <div class="mic-section">
+        <div class="mic-pulse-outer" id="micContainer">
+          <button class="mic-button" id="btnMic">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+        </div>
+        
+        <div class="visualizer-container" id="visualizer">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+
+        <div class="recognition-status" id="recognitionStatus">Tap mic to speak commands</div>
+        <div class="transcription-preview" id="transcriptionPreview"></div>
+      </div>
+
+      <!-- Smart Suggestions -->
+      <div class="suggestions-container">
+        <div class="section-title">
+          <h3>Smart AI Suggestions</h3>
+          <span id="btnRefreshSuggestions" style="cursor: pointer;"><i class="fa-solid fa-rotate"></i> Refresh</span>
+        </div>
+        
+        <div class="suggestions-loader" id="suggestionsLoader" style="display: none;">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        
+        <div class="suggestions-list" id="suggestionsList">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Shopping List -->
+      <div class="shopping-list-section">
+        <div class="section-title">
+          <h3>My Shopping List</h3>
+          <span id="totalItemsCount">0 items</span>
+        </div>
+        <div id="shoppingListContainer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Populated dynamically by categories -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Results Drawer -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-magnifying-glass" style="color: var(--accent-secondary); margin-right: 0.5rem;"></i> Voice Search Results</h3>
+        <button class="btn-action" id="btnCloseDrawer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div id="searchParameters" style="margin-bottom: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+        <div class="search-results-list" id="searchResultsList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+      <div class="toast-icon" id="toastIcon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <span id="toastMessage">Done!</span>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Gemini API Configuration</h3>
+          <button class="btn-action" id="btnCloseSettings"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+            To power advanced voice command processing (NLP) and smart recommendations, please configure your Google Gemini API Key.
+          </p>
+          <div class="form-group">
+            <label for="apiKeyInput">Gemini API Key</label>
+            <input type="password" id="apiKeyInput" class="form-input" placeholder="AIzaSy...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="btnCancelSettings">Cancel</button>
+          <button class="btn btn-primary" id="btnSaveSettings">Save Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Core Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
