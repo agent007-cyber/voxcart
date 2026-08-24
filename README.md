@@ -1,30 +1,26 @@
-# VoxCart - Voice Command Shopping Assistant with Gemini AI Suggestions
+# VoxCart - Voice-Powered Smart Shopping Assistant
 
-VoxCart is a modern, premium, glassmorphic Voice-Based Shopping List Manager built with Vanilla HTML5/CSS3, Web Speech API, and Google Gemini AI model parsing.
+VoxCart is a modern, responsive, voice-activated shopping list assistant featuring a premium glassmorphic interface. It leverages native browser speech recognition and Google's Gemini API to turn spoke commands into organized shopping items.
 
-## Features
+**Live Demo URL**: [https://voxcart-82o6iqs4x-voice-command.vercel.app/](https://voxcart-82o6iqs4x-voice-command.vercel.app/)
 
-1. **Voice Input & NLP Command Parsing**:
-   - Tap the microphone button to dictate commands in multiple languages.
-   - Leverages Google Gemini API to parse natural expressions (e.g., "Add 3 organic apples", "I need almond milk", "Remove whole wheat bread", "Find toothpaste under $5").
-   - Offline regex-based parser handles commands if no API key is provided.
+---
 
-2. **Smart AI Recommendations**:
-   - Generates customized recommendations using current list context, seasonal trends, and past purchase history.
-   - Provides substitute recommendations, seasonal picks, and replenishment suggestions.
+## 🌟 Key Features
 
-3. **Multilingual Speech Support**:
-   - Supports voice commands and speech synthesis audio feedback in English, Spanish, French, Hindi, and Tamil.
+* **Voice-Activated Commands**: Tap the microphone to speak and easily add, delete, or search items.
+* **Intelligent Auto-Categorization**: Natural language commands are parsed using Gemini AI to dynamically sort items into categories like Produce, Dairy, Bakery, or a custom Shopping List.
+* **Smart AI Recommendations**: Generates contextual substitute, seasonal, and replenishment suggestions.
+* **Fully Responsive UI**: A neat, professional glassmorphism dashboard optimized for mobile and desktop viewports.
+* **Offline Fallback Parser**: Built-in regex backup keeps basic functions working without an active API key connection.
 
-4. **Dynamic Search Drawer**:
-   - Voice-activated search displays matching brand, size, price, and category products with direct one-click add to cart.
+---
 
-5. **Premium UI/UX**:
-   - Implements a stunning, responsive, dark-mode glassmorphic interface with interactive loaders, micro-animations, and animated audio equalizer visualizers.
+## 🛠️ Getting Started Locally
 
-## Setup Instructions
-
-1. Open `index.html` in a web browser (Google Chrome, Microsoft Edge, or Android Chrome for complete SpeechRecognition support).
-2. Click the gear/settings icon in the top right header.
-3. Input your **Google Gemini API Key** and click **Save Key** (stored securely in browser's local storage).
-4. Tap the microphone and allow mic access to start speaking commands!
+1. Clone this repository to your machine.
+2. Open `index.html` in any web browser.
+3. Configure your API key locally by creating a `.env` file containing:
+   ```text
+   GEMINI_API_KEY=your_key_here
+   ```
